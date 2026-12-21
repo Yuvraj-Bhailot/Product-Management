@@ -66,7 +66,6 @@ public class OrderService implements OrderServiceInterface{
 		BigDecimal total = BigDecimal.ZERO;
 		List<String> errors = new ArrayList<String>();
 
-		// rows are locked in product id order to avoid deadlocks between two checkouts
 		List<CartItem> cartItems = cart.getItems();
 		for (CartItem cartItem : cartItems) {
 			Products product = cartItem.getProduct();
