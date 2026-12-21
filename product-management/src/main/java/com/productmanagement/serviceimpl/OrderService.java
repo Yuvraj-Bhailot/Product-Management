@@ -4,7 +4,6 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 
 import org.springframework.http.HttpHeaders;
@@ -48,8 +47,6 @@ public class OrderService implements OrderServiceInterface{
 	private final AddressRepository addressRepository;
 	private final UsersRepository usersRepository;
 
-	// validates the whole cart, reduces the inventory, saves the order and empties the cart in one transaction
-	// any failure rolls everything back
 	@Override
 	@Transactional
 	public ResponseEntity<OrdersDto> checkout(Integer addressId, String email) {
